@@ -1,5 +1,7 @@
 { config, lib, pkgs, ... }:
-
+let
+  unstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
+in
 { 
   options.nixos-config.cli = {
     enable = lib.mkOption {
@@ -21,7 +23,7 @@
         usbutils 
         stress 
         lm_sensors
-        emacs
+        unstable.pkgs.emacs
         gdb
         valgrind
         unzip 

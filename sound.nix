@@ -15,7 +15,6 @@ let
     bshapr
     calf
     # distrho
-    eq10q
     fixed-ir-Kalthallen-lv2
     fomp
     fps-faust-plugins-lv2
@@ -48,6 +47,7 @@ let
   ladspa_plugin_packages = with pkgs; [
     caps
     blop-ladspa-plugins
+    ladspa-sdk
   ] 
   # Some LV2 plugins ship with LADSPA versions:
   ++  lv2_plugin_packages;
