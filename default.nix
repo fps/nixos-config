@@ -15,19 +15,19 @@
     ./sound.nix
   ];
 
-  nixpkgs.config.allowUnfree = true;
-  hardware.enableAllFirmware = true;
+  nixpkgs.config.allowUnfree = lib.mkDefault true;
+  hardware.enableAllFirmware = lib.mkDefault true;
 
   nixpkgs.overlays = [
     (self: super: rec {
-      fixed-ir-lv2 = (pkgs.callPackage ./pkgs/sound/fixed-ir-lv2.nix {});
-      fixed-ir-Kalthallen-lv2 = (pkgs.callPackage ./pkgs/sound/fixed-ir-Kalthallen-lv2.nix {});
+      # fixed-ir-lv2 = (pkgs.callPackage ./pkgs/sound/fixed-ir-lv2.nix {});
+      # fixed-ir-Kalthallen-lv2 = (pkgs.callPackage ./pkgs/sound/fixed-ir-Kalthallen-lv2.nix {});
       fps-faust-plugins-lv2 = (pkgs.callPackage ./pkgs/sound/fps-faust-plugins-lv2.nix {});
       fps-plugins-lv2 = (pkgs.callPackage ./pkgs/sound/fps-plugins-lv2.nix {});
       blop-ladspa-plugins = (pkgs.callPackage ./pkgs/sound/blop-ladspa-plugins.nix {});
       # neural-amp-modeler-lv2 = (pkgs.callPackage ./pkgs/sound/neural-amp-modeler-lv2.nix {});
-      aida-x-lv2 = (pkgs.callPackage ./pkgs/sound/aida-x.nix {});
-      rtneural = (pkgs.callPackage ./pkgs/rtneural.nix {});
+      # aida-x-lv2 = (pkgs.callPackage ./pkgs/sound/aida-x.nix {});
+      # rtneural = (pkgs.callPackage ./pkgs/rtneural.nix {});
       # mod-utilities = (pkgs.callPackage ./pkgs/sound/mod-utilities.nix {});
       # jack2_db = (pkgs.callPackage ./pkgs/sound/jackaudio {});
       # jack2_db_example_tools = (pkgs.callPackage ./pkgs/sound/jackaudio/tools.nix { jack = jack2_db; });

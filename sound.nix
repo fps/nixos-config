@@ -15,8 +15,7 @@ let
     bshapr
     calf
     # distrho
-    eq10q
-    fixed-ir-Kalthallen-lv2
+    # fixed-ir-Kalthallen-lv2
     fomp
     fps-faust-plugins-lv2
     fps-plugins-lv2
@@ -48,6 +47,7 @@ let
   ladspa_plugin_packages = with pkgs; [
     caps
     blop-ladspa-plugins
+    ladspa-sdk
   ] 
   # Some LV2 plugins ship with LADSPA versions:
   ++  lv2_plugin_packages;
@@ -68,7 +68,7 @@ let
     audacity
     a2jmidid
     lilv
-    fixed-ir-lv2
+    # fixed-ir-lv2
     ladspa-sdk
     dssi
     jalv
@@ -114,7 +114,9 @@ in
 
       # hardware.pulseaudio.enable = lib.mkIf config.nixos-config.sound.enable true;
       # hardware.pulseaudio.package = pkgs.pulseaudio.override { jackaudioSupport = true; };
-      services.pulseaudio.enable = lib.mkIf config.nixos-config.sound.enable true;
-      services.pulseaudio.package = pkgs.pulseaudioFull;
+      # services.pulseaudio.enable = lib.mkIf config.nixos-config.sound.enable true;
+      # services.pulseaudio.package = pkgs.pulseaudioFull;
+      # services.pipewire.enable = lib.mkIf config.nixos-config.sound.enable true;
+
     };
   } 

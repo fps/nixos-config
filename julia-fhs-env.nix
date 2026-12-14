@@ -11,7 +11,7 @@
       # cudaPackages.cudnn
       # qt5Full
       firefox
-    ]) ++ (with pkgs.xorg;
+    ]) ++ (with pkgs;
     [ libX11
       libXcursor
       libXrandr

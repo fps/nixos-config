@@ -3,16 +3,16 @@
   config = {
     boot.loader.timeout = 1;
 
-    networking.networkmanager.enable = true;
+    networking.networkmanager.enable = lib.mkDefault true;
     networking.networkmanager.plugins = [ pkgs.networkmanager-openconnect ];
-    networking.useDHCP = false;
+    networking.useDHCP = lib.mkDefault false;
 
     services.openssh.enable = lib.mkDefault true;
     services.openssh.settings.X11Forwarding = lib.mkDefault true;
 
     boot.tmp.cleanOnBoot = lib.mkDefault true;
 
-    system.copySystemConfiguration = true;
+    system.copySystemConfiguration = lib.mkDefault true;
 
     environment.systemPackages = with pkgs; [
       zerovpn 
@@ -46,13 +46,13 @@
     
 
     nix.settings.tarball-ttl = 60;
-    nixpkgs.config.allowUnfree = true;
+    nixpkgs.config.allowUnfree = lib.mkDefault true;
 
     services.fstrim.enable = lib.mkDefault true;
 
     # services.avahi.enable = true;
 
-    services.pipewire.enable = lib.mkForce false;
+    # services.pipewire.enable = lib.mkForce false;
 
     zerovpn.serverName = "nionos";
     zerovpn.serverHost = "zerovpn.dfdx.eu";
