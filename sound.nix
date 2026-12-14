@@ -15,7 +15,7 @@ let
     bshapr
     calf
     # distrho
-    fixed-ir-Kalthallen-lv2
+    # fixed-ir-Kalthallen-lv2
     fomp
     fps-faust-plugins-lv2
     fps-plugins-lv2
@@ -68,7 +68,7 @@ let
     audacity
     a2jmidid
     lilv
-    fixed-ir-lv2
+    # fixed-ir-lv2
     ladspa-sdk
     dssi
     jalv
